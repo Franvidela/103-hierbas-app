@@ -1,0 +1,60 @@
+name: iOS (IPA)
+
+# Compila los once IPA sin firmar en un runner macOS de GitHub.
+# No requiere Mac propio ni cuenta de Apple: los .ipa quedan como artefactos.
+# Para instalarlos hay que firmarlos con Sideloadly/AltStore o una cuenta de
+# Apple Developer. Ver IOS.md.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "mobile/**"
+      - "scripts/build_pwa.py"
+      - "index.html"
+      - "styles.css"
+      - "app.js"
+      - "data/**"
+      - "img/**"
+      - "braille/**"
+      - "lsch/**"
+      - "primeras-manos/**"
+      - "morse/**"
+      - "piano/**"
+      - "guitarra/**"
+      - "flauta/**"
+      - "origami/**"
+      - "poemas/**"
+      - "carta-astral/**"
+
+jobs:
+  build:
+    name: IPA ${{ matrix.app }}
+    runs-on: macos-15
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [hierbas, braille, lsch, primeras-manos, morse, piano, guitarra, flauta, origami, poemas, carta-astral]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar Capacitor
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Compilar IPA
+        run: bash mobile/build-ios.sh ${{ matrix.app }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa-${{ matrix.app }}
+          path: mobile/build/${{ matrix.app }}/${{ matrix.app }}-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30

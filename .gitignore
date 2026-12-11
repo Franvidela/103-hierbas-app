@@ -1,0 +1,35 @@
+# Android
+**/.gradle/
+**/android/build/
+**/android/app/build/
+**/android/local.properties
+**/android/keystore.properties
+**/android/keystore/
+**/android/app/src/main/assets/www/
+android-*/.gradle/
+android-*/build/
+android-*/app/build/
+android-*/local.properties
+android-*/keystore.properties
+android-*/keystore/
+android-*/app/src/main/assets/www/
+GuiaLitueche/.gradle/
+GuiaLitueche/build/
+GuiaLitueche/app/build/
+GuiaLitueche/local.properties
+GuiaLitueche/keystore/
+*.jks
+*.keystore
+
+# Artefactos y temporales
+dist/
+*.apk
+*.aab
+*.idsig
+work_*
+__pycache__/
+
+# iOS / PWA
+mobile/node_modules/
+mobile/build/
+site/

@@ -1,0 +1,50 @@
+{
+  "id": "./",
+  "name": "103 Hierbas Medicinales",
+  "short_name": "103 Hierbas",
+  "description": "Buscador offline y glosario de síntomas de las 103 hierbas medicinales de Chile: usos tradicionales (FUCOA 2022) y monografías de Medicina Herbal Tradicional (MINSAL 2010).",
+  "lang": "es-CL",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#f5f1e7",
+  "theme_color": "#2e5c46",
+  "categories": [
+    "education",
+    "health",
+    "reference"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

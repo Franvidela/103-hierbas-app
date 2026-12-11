@@ -1,0 +1,64 @@
+name: Publicar PWA (GitHub Pages)
+
+# Publica las once apps en GitHub Pages para poder instalarlas desde Safari
+# en iPhone/iPad. Requiere activar Pages con origen "GitHub Actions" en
+# Settings > Pages del repositorio.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+    paths:
+      - "scripts/build_site.mjs"
+      - "mobile/apps.json"
+      - "index.html"
+      - "styles.css"
+      - "app.js"
+      - "data/**"
+      - "img/**"
+      - "braille/**"
+      - "lsch/**"
+      - "primeras-manos/**"
+      - "morse/**"
+      - "piano/**"
+      - "guitarra/**"
+      - "flauta/**"
+      - "origami/**"
+      - "poemas/**"
+      - "carta-astral/**"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Armar el sitio
+        run: node scripts/build_site.mjs
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

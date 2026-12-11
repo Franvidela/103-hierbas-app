@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Celda braille de seis puntos, centrada en la zona segura del icono. -->
+    <path
+        android:fillColor="#FFF8EC"
+        android:pathData="M40,23a7,7 0 1,0 0,14a7,7 0 1,0 0,-14Z" />
+    <path
+        android:fillColor="#FFF8EC"
+        android:pathData="M68,23a7,7 0 1,0 0,14a7,7 0 1,0 0,-14Z" />
+    <path
+        android:fillColor="#FFF8EC"
+        android:pathData="M40,47a7,7 0 1,0 0,14a7,7 0 1,0 0,-14Z" />
+    <path
+        android:fillColor="#FFF8EC"
+        android:pathData="M68,47a7,7 0 1,0 0,14a7,7 0 1,0 0,-14Z" />
+    <path
+        android:fillColor="#FFF8EC"
+        android:pathData="M40,71a7,7 0 1,0 0,14a7,7 0 1,0 0,-14Z" />
+    <path
+        android:fillColor="#FFF8EC"
+        android:pathData="M68,71a7,7 0 1,0 0,14a7,7 0 1,0 0,-14Z" />
+</vector>

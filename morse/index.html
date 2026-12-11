@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe3">
+<meta name="description" content="Morse paso a paso: aprende código morse de oído con lecciones progresivas, entrenador, manipulador y referencia completa. Funciona sin conexión.">
+<title>Morse paso a paso · Aprende código morse de oído</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1915'/%3E%3Cg fill='%23f4efe3'%3E%3Ccircle cx='9' cy='11' r='2'/%3E%3Crect x='14' y='9' width='10' height='4' rx='2'/%3E%3Ccircle cx='9' cy='21' r='2'/%3E%3Crect x='14' y='19' width='10' height='4' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<!-- pwa:start (generado por scripts/build_pwa.py) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="Morse">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Morse">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<script>
+  // Solo en la web (http/https). Se excluyen los orígenes *.local que usan los
+  // envoltorios Android y el esquema capacitor: de la app iOS.
+  var pwaHost = location.hostname;
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !/(^|\.)local$/.test(pwaHost)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
+<!-- pwa:end -->
+</head>
+<body>
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="topbar">
+  <a class="brand" href="#/inicio" aria-label="Morse paso a paso, ir al inicio">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 40 40" focusable="false">
+        <circle cx="10" cy="13" r="2.6"/>
+        <rect x="16" y="10.4" width="14" height="5.2" rx="2.6"/>
+        <circle cx="10" cy="27" r="2.6"/>
+        <rect x="16" y="24.4" width="14" height="5.2" rx="2.6"/>
+      </svg>
+    </span>
+    <span class="brand-text">
+      <strong>Morse</strong>
+      <em>paso a paso</em>
+    </span>
+  </a>
+
+  <nav class="top-nav" aria-label="Secciones">
+    <a href="#/inicio" data-nav="inicio">Inicio</a>
+    <a href="#/ruta" data-nav="ruta">Ruta</a>
+    <a href="#/practica" data-nav="practica">Práctica</a>
+    <a href="#/manipulador" data-nav="manipulador">Manipulador</a>
+    <a href="#/referencia" data-nav="referencia">Guía</a>
+    <a href="#/traductor" data-nav="traductor">Traductor</a>
+  </nav>
+
+  <div class="top-actions">
+    <a class="icon-btn" href="#/traductor" aria-label="Traducir texto a morse">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h10M9 3v2M5 9h8M7 9c.5 3 2.5 5 5 6M11 9c-.5 3-2.5 5-5 6"/><path d="m14 21 3.5-9 3.5 9M15.2 18h4.6"/></svg>
+      <span>Traducir</span>
+    </a>
+    <button id="mute-toggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Silenciar el sonido">
+      <svg class="icon-sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="icon-muted" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="m17 9 5 5M22 9l-5 5"/></svg>
+      <span class="mute-label">Sonido</span>
+    </button>
+    <button id="settings-btn" class="icon-btn" type="button" aria-haspopup="dialog" aria-controls="settings-modal">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+      <span>Ajustes</span>
+    </button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<nav class="tabbar" aria-label="Navegación principal">
+  <a href="#/inicio" data-nav="inicio">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg>
+    <span>Inicio</span>
+  </a>
+  <a href="#/ruta" data-nav="ruta">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Z"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+    <span>Ruta</span>
+  </a>
+  <a href="#/practica" data-nav="practica">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+    <span>Práctica</span>
+  </a>
+  <a href="#/manipulador" data-nav="manipulador">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="15" width="4" height="6" rx="2"/><rect x="17" y="15" width="4" height="6" rx="2"/><path d="M12 8v4"/></svg>
+    <span>Manipulador</span>
+  </a>
+  <a href="#/referencia" data-nav="referencia">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2Z"/><path d="M4 19a2 2 0 0 1 2-2h13"/><path d="M8 7h7"/></svg>
+    <span>Guía</span>
+  </a>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+
+<div id="settings-modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close-settings></div>
+  <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <header class="modal-head">
+      <h2 id="settings-title">Ajustes</h2>
+      <button class="icon-btn ghost" type="button" data-close-settings aria-label="Cerrar ajustes">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </header>
+
+    <div class="settings-body">
+      <section class="setting-group">
+        <h3>Sonido</h3>
+        <div class="setting">
+          <label for="set-tone">Tono <span class="setting-value" id="tone-value">700 Hz</span></label>
+          <p class="setting-help">Entre 600 y 800 Hz se escucha bien con auriculares y altavoces pequeños.</p>
+          <input id="set-tone" type="range" min="400" max="900" step="10" value="700">
+        </div>
+        <div class="setting">
+          <label for="set-volume">Volumen <span class="setting-value" id="volume-value">60 %</span></label>
+          <input id="set-volume" type="range" min="0" max="100" step="5" value="60">
+        </div>
+        <div class="setting inline-setting">
+          <button id="test-tone" class="btn btn-soft" type="button">Probar «PARIS»</button>
+          <span class="setting-help">Suena con la velocidad actual.</span>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h3>Velocidad</h3>
+        <div class="setting">
+          <label for="set-wpm">Velocidad de carácter <span class="setting-value" id="wpm-value">20 WPM</span></label>
+          <p class="setting-help">Lo rápido que suena cada letra. Para aprender, déjala en 20 WPM.</p>
+          <input id="set-wpm" type="range" min="5" max="30" step="1" value="20">
+        </div>
+        <div class="setting">
+          <label for="set-eff">Velocidad efectiva <span class="setting-value" id="eff-value">12 WPM</span></label>
+          <p class="setting-help">Lo rápido que llega el mensaje. Al bajarla se alargan las pausas (Farnsworth).</p>
+          <input id="set-eff" type="range" min="5" max="30" step="1" value="12">
+        </div>
+        <p id="speed-note" class="setting-note">Carácter 20 WPM · pausas de 12 WPM. Un punto dura 60 ms.</p>
+      </section>
+
+      <section class="setting-group">
+        <h3>Aprendizaje</h3>
+        <div class="setting">
+          <label for="set-pattern">Mostrar el patrón al escuchar</label>
+          <p class="setting-help">Ayuda al principio, pero puede frenar el reconocimiento de oído. Se oculta por defecto.</p>
+          <input id="set-pattern" type="checkbox" role="switch">
+        </div>
+        <div class="setting">
+          <label for="set-spanish">Usar CH y Ñ españolas</label>
+          <p class="setting-help">CH se envía como ---- y Ñ como --.--. Si lo desactivas, se deletrean C + H y N.</p>
+          <input id="set-spanish" type="checkbox" role="switch" checked>
+        </div>
+        <div class="setting">
+          <label for="set-autoplay">Reproducir automáticamente cada pregunta</label>
+          <input id="set-autoplay" type="checkbox" role="switch" checked>
+        </div>
+        <div class="setting">
+          <label for="set-haptics">Vibración al pulsar y responder</label>
+          <p class="setting-help">En móviles compatibles.</p>
+          <input id="set-haptics" type="checkbox" role="switch" checked>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h3>Accesibilidad</h3>
+        <div class="setting">
+          <label for="set-contrast">Alto contraste</label>
+          <p class="setting-help">Fondo oscuro y señal ámbar, con más separación visual.</p>
+          <input id="set-contrast" type="checkbox" role="switch">
+        </div>
+        <div class="setting">
+          <label for="set-motion">Reducir animaciones</label>
+          <input id="set-motion" type="checkbox" role="switch">
+        </div>
+        <div class="setting note-setting">
+          <h3>¿Usas auriculares?</h3>
+          <p>El morse se aprende mejor con un tono limpio y sin ruido de fondo. Ajusta el volumen antes de empezar una sesión.</p>
+        </div>
+      </section>
+
+      <section class="setting-group danger-group">
+        <h3>Progreso</h3>
+        <p class="setting-help">Lecciones, estadísticas y racha se guardan solo en este dispositivo.</p>
+        <button id="reset-progress" class="btn btn-danger" type="button">Borrar todo el progreso</button>
+      </section>
+    </div>
+  </section>
+</div>
+
+<noscript>
+  <p class="noscript">Esta app necesita JavaScript para generar el audio y funcionar. Actívalo en tu navegador.</p>
+</noscript>
+
+<script src="data/morse.js"></script>
+<script src="js/core.js"></script>
+<script src="js/views.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/keyer.js"></script>
+<script src="js/reference.js"></script>
+<script src="js/translator.js"></script>
+<script src="js/boot.js"></script>
+</body>
+</html>

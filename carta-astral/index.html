@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1018">
+<meta name="description" content="Carta astral completa sin conexión: posiciones planetarias, casas, aspectos, interpretación detallada y una frase para hoy. Calculada con astronomía real.">
+<title>Carta Astral · Tu cielo de nacimiento</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1018'/%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23d9b26a' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23f0d9a8'/%3E%3Ccircle cx='48' cy='20' r='2.4' fill='%23d9b26a'/%3E%3Ccircle cx='16' cy='42' r='1.8' fill='%238fb7cf'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<!-- pwa:start (generado por scripts/build_pwa.py) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="Carta Astral">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Carta Astral">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<script>
+  // Solo en la web (http/https). Se excluyen los orígenes *.local que usan los
+  // envoltorios Android y el esquema capacitor: de la app iOS.
+  var pwaHost = location.hostname;
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !/(^|\.)local$/.test(pwaHost)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
+<!-- pwa:end -->
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="topbar">
+  <a class="marca" href="#top" aria-label="Carta Astral, ir al inicio">
+    <svg class="marca-sello" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="20" cy="20" r="3" fill="currentColor"/>
+      <circle cx="31" cy="12" r="1.6" fill="currentColor"/>
+      <circle cx="9" cy="26" r="1.2" fill="currentColor"/>
+      <circle cx="28" cy="30" r="1" fill="currentColor"/>
+    </svg>
+    <span class="marca-texto">Carta <em>Astral</em></span>
+  </a>
+  <nav class="menu" aria-label="Secciones">
+    <a href="#formulario">Hacer mi carta</a>
+    <a href="#como-se-lee">Cómo se lee</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="portada" id="top">
+    <p class="ojal" id="ojal">Tu cielo de nacimiento</p>
+    <h1>La rueda que dibuja<br><em>tu manera de estar vivo</em></h1>
+    <p class="entrada">
+      Escribe tu fecha, tu hora y el lugar donde naciste. La carta se calcula
+      con astronomía real —sin conexión y sin enviar tus datos a ninguna parte—
+      y se lee como un mapa: qué te mueve, qué necesitas, dónde aprendes.
+    </p>
+    <p class="sello-info">
+      <span>◷</span> Cálculo astronómico propio, verificado contra Swiss Ephemeris
+      <span class="punto">·</span> Todo queda en tu dispositivo
+    </p>
+  </section>
+
+  <form class="panel" id="formulario" novalidate>
+    <div class="panel-cabeza">
+      <h2>Datos de nacimiento</h2>
+      <p>Cuanta más exactitud, mejor la casa y el ascendente.</p>
+    </div>
+
+    <div class="campos">
+      <div class="campo campo-ancho">
+        <label for="nombre">Nombre <span class="opcional">(opcional)</span></label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" placeholder="Cómo quieres que aparezca en la carta">
+      </div>
+
+      <div class="campo">
+        <label for="fecha">Fecha de nacimiento</label>
+        <input type="date" id="fecha" name="fecha" required min="1900-01-01" max="2035-12-31">
+      </div>
+
+      <div class="campo">
+        <label for="hora">Hora de nacimiento</label>
+        <input type="time" id="hora" name="hora" value="12:00" required>
+        <label class="check" for="sinHora">
+          <input type="checkbox" id="sinHora">
+          <span>No sé la hora exacta</span>
+        </label>
+      </div>
+
+      <div class="campo campo-ancho">
+        <label for="lugar">Lugar de nacimiento</label>
+        <input type="text" id="lugar" name="lugar" list="lista-ciudades" autocomplete="off"
+               placeholder="Empieza a escribir: Santiago, Valparaíso, Lima…">
+        <datalist id="lista-ciudades"></datalist>
+        <p class="ayuda" id="ayuda-lugar">Elige una ciudad de la lista o ajusta las coordenadas a mano.</p>
+      </div>
+    </div>
+
+    <details class="avanzado">
+      <summary>Ajustar coordenadas y zona horaria</summary>
+      <div class="campos">
+        <div class="campo">
+          <label for="lat">Latitud</label>
+          <input type="number" id="lat" name="lat" step="0.0001" min="-90" max="90" placeholder="-33.4489">
+        </div>
+        <div class="campo">
+          <label for="lon">Longitud</label>
+          <input type="number" id="lon" name="lon" step="0.0001" min="-180" max="180" placeholder="-70.6693">
+          <p class="ayuda">Negativa al oeste de Greenwich.</p>
+        </div>
+        <div class="campo">
+          <label for="tz">Zona horaria</label>
+          <select id="tz" name="tz"></select>
+        </div>
+        <div class="campo">
+          <label for="sistema">Sistema de casas</label>
+          <select id="sistema" name="sistema">
+            <option value="placidus" selected>Placidus (habitual)</option>
+            <option value="iguales">Casas iguales</option>
+            <option value="signos">Signos completos</option>
+          </select>
+        </div>
+      </div>
+      <p class="ayuda" id="ayuda-tz"></p>
+    </details>
+
+    <div class="panel-pie">
+      <button class="boton" type="submit" id="btn-calcular">
+        <span>Calcular mi carta</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+      <p class="error" id="error" role="alert" hidden></p>
+    </div>
+  </form>
+
+  <section class="resultado" id="resultado" aria-live="polite" hidden></section>
+
+  <section class="explica" id="como-se-lee">
+    <h2>Cómo se lee una carta</h2>
+    <div class="explica-grid">
+      <article>
+        <h3>El Sol, la Luna y el Ascendente</h3>
+        <p>El <strong>Sol</strong> es tu centro: lo que te mueve y te da identidad. La
+          <strong>Luna</strong> es tu mundo emocional y lo que necesitas para sentirte a salvo.
+          El <strong>Ascendente</strong> es la puerta: cómo llegas, cómo te ven y cómo empiezas.</p>
+      </article>
+      <article>
+        <h3>Los planetas y las casas</h3>
+        <p>Cada planeta habla de una función: pensar, querer, actuar, crecer, poner límites.
+          La <strong>casa</strong> dice en qué área de la vida ocurre: pareja, trabajo, hogar,
+          creatividad. El signo dice con qué estilo.</p>
+      </article>
+      <article>
+        <h3>Los aspectos</h3>
+        <p>Son los ángulos entre planetas. El <strong>trígono</strong> y el <strong>sextil</strong>
+          fluyen; la <strong>cuadratura</strong> y la <strong>oposición</strong> tensionan y hacen
+          crecer; la <strong>conjunción</strong> mezcla. El orbe indica qué tan exacto es.</p>
+      </article>
+      <article>
+        <h3>La hora importa</h3>
+        <p>Sin hora exacta, el Ascendente y las casas son aproximados. El Sol y la Luna casi no
+          cambian, pero cuatro minutos de diferencia pueden mover el Ascendente un grado.</p>
+      </article>
+    </div>
+    <p class="aviso">
+      Esta app es una herramienta de autoconocimiento y entretención. No reemplaza
+      asesoría profesional de ningún tipo y no hace predicciones sobre tu salud, tu
+      dinero ni tu futuro.
+    </p>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>Carta Astral · hecha para funcionar sin conexión.</p>
+  <p class="pie-mini">Posiciones calculadas con elementos orbitales de la NASA/JPL, teoría lunar de Meeus
+    y tabla de Quirón de JPL Horizons. Zonas horarias: base de datos del navegador.</p>
+</footer>
+
+<script src="data/quiron.js"></script>
+<script src="data/ciudades.js"></script>
+<script src="js/astro.js"></script>
+<script src="js/textos.js"></script>
+<script src="js/rueda.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

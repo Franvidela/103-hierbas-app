@@ -1,0 +1,38 @@
+simbolos.ttf — fuente propia de Carta Astral
+===========================================
+
+Subconjunto de 35 glifos con los símbolos que usa la app: signos del zodíaco,
+planetas, nodos, Lilith, Quirón, aspectos y los triángulos de los elementos.
+
+Existe porque Android sustituye ♈–♓, ♀, ♂ y otros signos por emoji a color
+(NotoColorEmoji), y `font-variant-emoji` todavía no se respeta en WebView 113.
+Al servir estos dibujos desde un archivo propio, el navegador los usa siempre y
+respeta el color del texto.
+
+Origen
+------
+
+- Glifos zodiacales, planetas, nodos, Lilith, Quirón y aspectos: Noto Sans
+  Symbols, © Google, con SIL Open Font License 1.1.
+- Triángulos de elementos, cuadrados, ángulo, Sol y estrella del sextil:
+  DejaVu Sans, derivada de Bitstream Vera (Bitstream Vera License, permisiva y
+  compatible con la redistribución).
+
+Ambas licencias permiten usar, modificar y redistribuir la fuente, también
+dentro de un subconjunto, siempre que no se venda por separado ni se use el
+nombre original para versiones modificadas. Aquí la familia se llama
+«Carta Astral Simbolos» para dejar claro que es una versión modificada.
+
+Cómo se generó
+--------------
+
+1. Se recortaron los glifos con `fontTools.subset` (sin hinting ni tablas
+   opcionales) desde las dos fuentes originales.
+2. Los tres aspectos que faltaban en DejaVu (semisextil U+26BA, quincunx
+   U+26BB y sesquicuadratura U+26BC) se copiaron desde Noto Sans Symbols,
+   escalados de 1000 a 2048 unidades por em.
+3. El resultado pesa ~16 KB y vive en `fonts/simbolos.ttf`; `styles.css` lo
+   declara con `@font-face` y lo pone primero en la pila `--simbolos`.
+
+No hace falta editar el archivo a mano: si algún día se agrega un símbolo nuevo,
+basta volver a generar el subconjunto con las mismas herramientas.

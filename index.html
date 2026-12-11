@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2e5c46">
+<title>103 Hierbas Medicinales · Guía de Chile</title>
+<meta name="description" content="Buscador y glosario de síntomas de las 103 hierbas medicinales de Chile: usos tradicionales (FUCOA 2022) y monografías de Medicina Herbal Tradicional (MINSAL 2010).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232e5c46'/%3E%3Cpath d='M16 25c0-7 2-12 7-15-1 8-3 12-7 15Zm0 0c0-6-2-10-6-13 1 7 2 10 6 13Z' fill='%23d8e6ce'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<!-- pwa:start (generado por scripts/build_pwa.py) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="application-name" content="103 Hierbas">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="103 Hierbas">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
+<script>
+  // Solo en la web (http/https). Se excluyen los orígenes *.local que usan los
+  // envoltorios Android y el esquema capacitor: de la app iOS.
+  var pwaHost = location.hostname;
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !/(^|\.)local$/.test(pwaHost)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+</script>
+<!-- pwa:end -->
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#" aria-label="Inicio">
+      <svg class="brand-leaf" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 27c0-8 2.4-13.6 8-17-1.2 9-3.6 13.6-8 17Zm0 0c0-6.8-2.2-11.4-6.8-14.6 1 8 2.2 11.4 6.8 14.6Z"/>
+      </svg>
+      <span class="brand-text">
+        <strong>103 Hierbas</strong>
+        <em>medicinales de Chile</em>
+      </span>
+    </a>
+
+    <div class="search" role="search">
+      <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="q" type="search" placeholder="Buscar planta, síntoma o efecto…" autocomplete="off" spellcheck="false" aria-label="Buscar planta, síntoma o efecto">
+      <button id="clear" class="clear" type="button" aria-label="Borrar búsqueda" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <kbd class="slash" aria-hidden="true">/</kbd>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Las <span class="accent">103</span> hierbas medicinales<br>de la tradición chilena</h1>
+    <p class="lede">
+      Busca entre las plantas medicinales de la tradición chilena: usos y preparaciones de la guía
+      FUCOA&nbsp;2022, más la monografía completa de cada especie en el manual MINSAL&nbsp;2010.
+    </p>
+    <p class="hero-note">
+      ¿No sabes qué buscar?
+      <button class="linkish" type="button" data-glosario aria-haspopup="dialog" aria-expanded="false">Abre el glosario de síntomas</button>
+      y elige el malestar.
+    </p>
+    <div id="chips" class="chips" role="group" aria-label="Filtrar por categoría"></div>
+  </section>
+
+  <div class="toolbar">
+    <p id="count" class="count" aria-live="polite">103 hierbas</p>
+    <div class="tools">
+      <button id="sintomas" class="tool" type="button" data-glosario aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="14" cy="18" r="1.4" fill="currentColor" stroke="none"/></svg>
+        <span>Síntomas</span>
+      </button>
+      <button id="fav-toggle" class="tool" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.3-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.7-7 9-7 9Z"/></svg>
+        <span>Guardadas</span>
+        <span id="fav-count" class="badge" hidden>0</span>
+      </button>
+      <button id="random" class="tool" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="15" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="9" r="1.1" fill="currentColor" stroke="none"/><circle cx="9" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg>
+        <span>Sorpréndeme</span>
+      </button>
+      <label class="sort">
+        <span class="sr-only">Ordenar</span>
+        <select id="sort">
+          <option value="num">Orden del libro</option>
+          <option value="name">Nombre A–Z</option>
+          <option value="cat">Categoría</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div id="filtro-sintoma" class="filtro-sintoma" hidden>
+    <span class="filtro-label">Filtrando por síntoma:</span>
+    <strong id="filtro-nombre"></strong>
+    <button id="filtro-quitar" type="button" aria-label="Quitar el filtro de síntoma">
+      Quitar
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+
+  <div id="grid" class="grid"></div>
+
+  <div id="empty" class="empty" hidden>
+    <p class="empty-mark">✽</p>
+    <h3>Sin resultados</h3>
+    <p>Prueba con otro nombre, un síntoma («tos», «insomnio») o quita los filtros.</p>
+    <button id="reset" class="btn" type="button">Limpiar búsqueda</button>
+  </div>
+</main>
+
+<footer class="foot">
+  <p><strong>Fuentes:</strong> «103 Hierbas Medicinales», Fundación de Comunicaciones, Capacitación y Cultura del Agro (FUCOA), Ministerio de Agricultura de Chile, 2022; y «Medicina Herbal Tradicional», Ministerio de Salud de Chile (MINSAL), 2010.</p>
+  <p><strong>Fotografías:</strong> iNaturalist y Wikimedia Commons, con licencias CC0, CC BY o CC BY-SA. El autor y la licencia de cada foto aparecen en su ficha.</p>
+  <p>Información de carácter tradicional y educativo. No reemplaza el diagnóstico ni el tratamiento de un profesional de la salud.</p>
+</footer>
+
+<div id="modal" class="modal" hidden>
+  <div class="backdrop" data-close></div>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <button class="close" type="button" data-close aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="sheet-content"></div>
+  </article>
+</div>
+
+<div id="glosario" class="modal glosario-modal" hidden>
+  <div class="backdrop" data-glosario-close></div>
+  <article class="sheet gloss-sheet" role="dialog" aria-modal="true" aria-labelledby="glosario-title">
+    <button class="close" type="button" data-glosario-close aria-label="Cerrar glosario">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <header class="gloss-head">
+      <p class="eyebrow">Guía rápida</p>
+      <h2 id="glosario-title">Glosario de síntomas</h2>
+      <p class="gloss-intro">Qué significa cada malestar y qué plantas de la guía se asocian a él. Elige uno para ver sus fichas.</p>
+      <label class="gloss-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <input id="q-sintoma" type="search" placeholder="Buscar síntoma…" autocomplete="off" spellcheck="false" aria-label="Buscar síntoma, alias o definición en el glosario">
+      </label>
+    </header>
+    <div id="glosario-list" class="gloss-list"></div>
+  </article>
+</div>
+
+<script src="data/plantas.js"></script>
+<script src="data/sintomas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Señario · Aprende Lengua de Señas Chilena</title>
+<meta name="description" content="Aprende Lengua de Señas Chilena con las 2.216 señas del Diccionario Bilingüe LSCh–Español (UMCE, 2009), tomos A–H e I–Z.">
+<meta name="author" content="Francisco Videla Mardones">
+<meta name="theme-color" content="#0e5c4f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e5c4f'/%3E%3Cpath d='M11 25V13a1.7 1.7 0 0 1 3.4 0v5m0-7a1.7 1.7 0 0 1 3.4 0v7m0-5.4a1.7 1.7 0 0 1 3.4 0V22a7 7 0 0 1-7 7h-.8a7 7 0 0 1-7-7v-2.6a1.7 1.7 0 0 1 3.4 0' fill='none' stroke='%23f7f1e6' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Señario, inicio">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><path d="M11 25V13a1.7 1.7 0 0 1 3.4 0v5m0-7a1.7 1.7 0 0 1 3.4 0v7m0-5.4a1.7 1.7 0 0 1 3.4 0V22a7 7 0 0 1-7 7h-.8a7 7 0 0 1-7-7v-2.6a1.7 1.7 0 0 1 3.4 0"/></svg>
+    </span>
+    <span class="brand-name">Señario</span>
+    <span class="brand-tag">LSCh</span>
+  </a>
+
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#/" data-tab="explorar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+      <span>Explorar</span>
+    </a>
+    <a href="#/aprender" data-tab="aprender">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/></svg>
+      <span>Aprender</span>
+    </a>
+    <a href="#/quiz" data-tab="quiz">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9a3 3 0 1 1 4.6 2.6c-.9.6-1.6 1.2-1.6 2.4"/><circle cx="12" cy="17.5" r=".6"/><circle cx="12" cy="12" r="9"/></svg>
+      <span>Quiz</span>
+    </a>
+    <a href="#/progreso" data-tab="progreso">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m6 10V4m6 16v-7"/></svg>
+      <span>Progreso</span>
+    </a>
+  </nav>
+
+  <a class="due-pill" id="duePill" href="#/aprender" hidden></a>
+</header>
+
+<main id="main">
+
+  <!-- ================= EXPLORAR ================= -->
+  <section class="view" id="view-explorar" aria-labelledby="explorarTitle">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Diccionario Bilingüe · UMCE 2009</p>
+        <h1 id="explorarTitle">Aprende <em>señas</em><br>chilenas.</h1>
+        <p class="lead">Las <span id="leadSenas">2.216</span> señas de los tomos A–H e I–Z del
+          diccionario, con sus fotografías, definiciones y equivalentes en español. Busca, mira el
+          movimiento y practica.</p>
+
+        <form class="search" id="searchForm" role="search" autocomplete="off">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+          <input id="q" type="search" placeholder="Busca una seña, una palabra o un significado…" aria-label="Buscar señas">
+          <button type="button" class="search-clear" id="clearSearch" aria-label="Borrar búsqueda" hidden>×</button>
+          <kbd>/</kbd>
+        </form>
+
+        <div class="hero-meta">
+          <span><b id="metaSenas">2.216</b> señas</span>
+          <span><b id="metaFotos">3.166</b> fotos</span>
+          <span><b id="metaLetras">28</b> letras</span>
+          <button class="linkbtn" id="randomBtn">Sorpréndeme →</button>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="stamp stamp-a">A</div>
+        <div class="stamp stamp-ch">Ch</div>
+        <div class="stamp stamp-h">H</div>
+        <svg class="hand" viewBox="0 0 200 240">
+          <path d="M64 196V96a13 13 0 0 1 26 0v34m0-56a13 13 0 0 1 26 0v56m0-44a13 13 0 0 1 26 0v56m0-30a13 13 0 0 1 26 0v46c0 30-24 54-54 54h-8c-30 0-54-24-54-54v-22a13 13 0 0 1 26 0" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="filters" id="filters">
+      <div class="letters" id="letters" role="group" aria-label="Filtrar por letra"></div>
+      <div class="filter-row">
+        <div class="chips" id="families" role="group" aria-label="Filtrar por tipo de palabra"></div>
+        <div class="filter-right">
+          <button class="chip chip-icon" id="favFilter" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+            Guardadas
+          </button>
+          <label class="sort">
+            <span class="sr">Ordenar</span>
+            <select id="sort">
+              <option value="az">A – Z</option>
+              <option value="za">Z – A</option>
+              <option value="pass">Más pasos primero</option>
+              <option value="page">Orden del libro</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="resultbar">
+      <p id="resultCount" aria-live="polite"></p>
+      <p class="result-hint" id="resultHint"></p>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden></p>
+    <div class="loadmore-wrap" id="loadMoreWrap" hidden>
+      <button class="btn ghost" id="loadMore">Ver más señas</button>
+    </div>
+  </section>
+
+  <!-- ================= APRENDER ================= -->
+  <section class="view" id="view-aprender" aria-labelledby="aprenderTitle">
+    <div class="page-head">
+      <p class="kicker">Práctica diaria</p>
+      <h1 id="aprenderTitle">Aprender</h1>
+      <p class="lead">Tarjetas con repaso espaciado: verás primero las señas que te tocan hoy
+        y luego irás sumando nuevas. Marca con honestidad y el mazo se ordena solo.</p>
+    </div>
+
+    <div class="panel" id="learnSetup">
+      <div class="setup-grid">
+        <div class="setup-block wide">
+          <h2 class="setup-title">Letra</h2>
+          <div class="letters small" id="learnLetters" role="group" aria-label="Letra del mazo"></div>
+        </div>
+        <div class="setup-block">
+          <h2 class="setup-title">Tipo de palabra</h2>
+          <div class="chips" id="learnFamilies" role="group" aria-label="Tipo de palabra del mazo"></div>
+        </div>
+        <div class="setup-block">
+          <h2 class="setup-title">Qué estudiar</h2>
+          <div class="segmented" id="learnMode" role="group" aria-label="Contenido del mazo">
+            <button data-mode="hoy" aria-pressed="true">Repaso de hoy</button>
+            <button data-mode="nuevas" aria-pressed="false">Señas nuevas</button>
+            <button data-mode="todas" aria-pressed="false">Todo el mazo</button>
+          </div>
+        </div>
+      </div>
+      <div class="setup-foot">
+        <p id="deckSummary" class="deck-summary" aria-live="polite"></p>
+        <button class="btn primary" id="startLearn">Empezar sesión</button>
+      </div>
+    </div>
+
+    <div id="learnSession" hidden></div>
+
+    <div class="panel intro-panel" id="learnIntro">
+      <h2>Cómo funciona</h2>
+      <div class="steps3">
+        <div><span>1</span><h3>Mira la seña</h3><p>Si tiene varios pasos, recórrelos como una pequeña animación.</p></div>
+        <div><span>2</span><h3>Recuerda el significado</h3><p>Di en voz alta qué palabra representa antes de voltear la tarjeta.</p></div>
+        <div><span>3</span><h3>Califica</h3><p>«Otra vez», «Casi» o «La sé». La seña vuelve cuando corresponde.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="view" id="view-quiz" aria-labelledby="quizTitle">
+    <div class="page-head">
+      <p class="kicker">Ponte a prueba</p>
+      <h1 id="quizTitle">Quiz</h1>
+      <p class="lead">Reconoce la seña o elige la imagen correcta. Cada respuesta queda en tu progreso.</p>
+    </div>
+
+    <div class="panel" id="quizSetup">
+      <div class="setup-grid">
+        <div class="setup-block wide">
+          <h2 class="setup-title">Letra</h2>
+          <div class="letters small" id="quizLetters" role="group" aria-label="Letra del quiz"></div>
+        </div>
+        <div class="setup-block">
+          <h2 class="setup-title">Tipo de palabra</h2>
+          <div class="chips" id="quizFamilies" role="group" aria-label="Tipo de palabra del quiz"></div>
+        </div>
+        <div class="setup-block">
+          <h2 class="setup-title">Formato</h2>
+          <div class="segmented" id="quizMode" role="group" aria-label="Formato de las preguntas">
+            <button data-qmode="mixto" aria-pressed="true">Mixto</button>
+            <button data-qmode="foto" aria-pressed="false">Foto → palabra</button>
+            <button data-qmode="palabra" aria-pressed="false">Palabra → foto</button>
+          </div>
+          <div class="segmented tight" id="quizLength" role="group" aria-label="Cantidad de preguntas">
+            <button data-len="5" aria-pressed="false">5</button>
+            <button data-len="10" aria-pressed="true">10</button>
+            <button data-len="20" aria-pressed="false">20</button>
+          </div>
+        </div>
+      </div>
+      <div class="setup-foot">
+        <p id="quizSummary" class="deck-summary" aria-live="polite"></p>
+        <button class="btn primary" id="startQuiz">Comenzar quiz</button>
+      </div>
+    </div>
+
+    <div id="quizSession" hidden></div>
+
+    <div class="panel intro-panel" id="quizIntro">
+      <h2>Dos formas de preguntar</h2>
+      <div class="steps3 two">
+        <div><span class="ico">👁</span><h3>Foto → palabra</h3><p>Ves la seña y eliges su glosa entre cuatro opciones.</p></div>
+        <div><span class="ico">✋</span><h3>Palabra → foto</h3><p>Ves la palabra y eliges cuál de las cuatro señas le corresponde.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRESO ================= -->
+  <section class="view" id="view-progreso" aria-labelledby="progresoTitle">
+    <div class="page-head">
+      <p class="kicker">Tu recorrido</p>
+      <h1 id="progresoTitle">Progreso</h1>
+      <p class="lead">Todo se guarda en este dispositivo, sin cuentas ni conexión.</p>
+    </div>
+    <div id="progressBody"></div>
+  </section>
+
+  <!-- ================= FICHA ================= -->
+  <section class="view" id="view-ficha" aria-labelledby="fichaTitle"></section>
+
+</main>
+
+<footer class="site-foot">
+  <p><b>Señario</b> · Hecho a partir del <i>Diccionario Bilingüe Lengua de Señas Chilena–Español</i>
+    (X. Acuña, D. Adamo e I. Cabrera, UMCE, 2009), tomos A–H e I–Z.</p>
+  <p class="foot-credit">Creado por <b>Francisco Videla Mardones</b> · Uso educativo, sin fines comerciales.</p>
+  <p class="foot-note">La LSCh tiene variaciones regionales y estos tomos recogen
+    señas de la Región Metropolitana. Las fotografías pertenecen a sus autoras; úsalas con atribución.</p>
+  <p><button class="linkbtn" id="aboutBtn">Acerca de la app</button></p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="about" class="dialog">
+  <button class="dialog-close" id="aboutClose" aria-label="Cerrar">×</button>
+  <h2>Acerca de Señario</h2>
+  <p>Señario es una app de estudio de la <b>Lengua de Señas Chilena</b> construida sobre el
+    <i>Diccionario Bilingüe Lengua de Señas Chilena–Español</i> de Ximena Acuña Robertson,
+    Dora Adamo Quintela e Irene Cabrera Ramirez (Universidad Metropolitana de Ciencias de la
+    Educación, 2009). Cubre las letras <b>A a Z</b>, con los tomos A–H e I–Z.</p>
+  <p>Las definiciones y los equivalentes en español son transcripción del libro; las fotografías
+    son las de sus artículos. La aplicación añade búsqueda, práctica con repaso espaciado, quiz
+    y estadísticas.</p>
+  <h3>Cómo usar los atajos</h3>
+  <ul class="keys">
+    <li><kbd>/</kbd> buscar</li><li><kbd>Esc</kbd> cerrar o volver</li>
+    <li><kbd>←</kbd> <kbd>→</kbd> cambiar de seña</li>
+    <li><kbd>Espacio</kbd> voltear tarjeta</li><li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> calificar</li>
+  </ul>
+  <p class="foot-note">Un diccionario no enseña una lengua por sí solo: la LSCh se aprende en
+    interacción con la Comunidad Sorda. Busca cursos y conversaciones con personas sordas.</p>
+  <p>Creada por <b>Francisco Videla Mardones</b> para uso educativo y sin fines comerciales.</p>
+  <p class="foot-note">Las fotografías se incluyen con fines educativos y de atribución a sus
+    autoras. Para publicar o distribuir la app, solicita autorización.</p>
+</dialog>
+
+<script src="data/senas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

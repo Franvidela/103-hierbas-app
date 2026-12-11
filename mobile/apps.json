@@ -1,0 +1,235 @@
+[
+  {
+    "id": "hierbas",
+    "source": ".",
+    "name": "103 Hierbas",
+    "bundleId": "cl.hierbas103.app",
+    "version": "1.0",
+    "build": 1,
+    "background": "#f5f1e7",
+    "theme": "#2e5c46",
+    "tagline": "Las 103 hierbas medicinales de Chile, con usos, preparaciones y monografías del MINSAL.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "data/plantas.js",
+      "data/sintomas.js",
+      "img/fotos",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "braille",
+    "source": "braille",
+    "name": "Braille paso a paso",
+    "bundleId": "cl.braille.pasoapaso",
+    "version": "1.0",
+    "build": 1,
+    "background": "#f6f1e6",
+    "theme": "#171512",
+    "tagline": "Aprende a leer y escribir braille en 42 lecciones, con voz y vibración.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "data/braille.js",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "lsch",
+    "source": "lsch",
+    "name": "SeñaRio",
+    "bundleId": "cl.senario.lsch",
+    "version": "2.0",
+    "build": 2,
+    "background": "#f4efe3",
+    "theme": "#1e6c59",
+    "tagline": "Curso de Lengua de Señas Chilena con 2.216 señas, práctica y cultura sorda.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "js",
+      "data/senas.js",
+      "data/curso.js",
+      "img",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "primeras-manos",
+    "source": "primeras-manos",
+    "name": "Primeras Manos",
+    "bundleId": "cl.primerasmanos.asl",
+    "version": "1.0",
+    "build": 1,
+    "background": "#f6efe3",
+    "theme": "#b83f1f",
+    "tagline": "ASL desde cero en 7 días: 44 señas, alfabeto manual, práctica diaria y cultura sorda, en español.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "data.js",
+      "img",
+      "icons",
+      "img-list.json",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "morse",
+    "source": "morse",
+    "name": "Morse paso a paso",
+    "bundleId": "cl.morse.pasoapaso",
+    "version": "1.0",
+    "build": 1,
+    "background": "#f4efe3",
+    "theme": "#1b1915",
+    "tagline": "Aprende morse de oído con lecciones progresivas, entrenador y manipulador.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "js",
+      "data/morse.js",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "piano",
+    "source": "piano",
+    "name": "Piano paso a paso",
+    "bundleId": "cl.piano.pasoapaso",
+    "version": "1.0",
+    "build": 1,
+    "background": "#f4efe3",
+    "theme": "#1f1b17",
+    "tagline": "Aprende piano desde cero: teoría, técnica, lectura, ejercicios y canciones, con teclado que suena sin conexión.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "data.js",
+      "js",
+      "icon.svg",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "guitarra",
+    "source": "guitarra",
+    "name": "Guitarra paso a paso",
+    "bundleId": "cl.guitarra.pasoapaso",
+    "version": "1.0",
+    "build": 1,
+    "background": "#f4efe3",
+    "theme": "#1f1b17",
+    "tagline": "Aprende guitarra desde cero: afinador, acordes, escalas, ritmo y canciones, con mástil que suena sin conexión.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "data.js",
+      "js",
+      "icon.svg",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "origami",
+    "source": "origami",
+    "name": "Origami",
+    "bundleId": "cl.origami.pasoapaso",
+    "version": "1.0",
+    "build": 1,
+    "background": "#f4efe3",
+    "theme": "#241f1a",
+    "tagline": "36 figuras de papel con guías en español, diagramas originales, fotos, progreso y un reto nuevo cada día.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "icon.svg",
+      "js",
+      "data",
+      "img",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "poemas",
+    "source": "poemas",
+    "name": "Poemario",
+    "bundleId": "cl.poemario.app",
+    "version": "1.0",
+    "build": 1,
+    "background": "#f6f0e4",
+    "theme": "#6b2737",
+    "tagline": "200 poemas clásicos, épicos e históricos de dominio público, con una amplia selección chilena y latinoamericana: uno nuevo cada día, con archivo, favoritos y voz.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "icon.svg",
+      "js",
+      "data",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "carta-astral",
+    "source": "carta-astral",
+    "name": "Carta Astral",
+    "bundleId": "cl.cartaastral.app",
+    "version": "1.0",
+    "build": 1,
+    "background": "#0b1018",
+    "theme": "#0b1018",
+    "tagline": "Tu cielo de nacimiento: planetas, casas, aspectos e interpretación completa, con astronomía real y una frase para cada día.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "js",
+      "data",
+      "icons",
+      "fonts",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  },
+  {
+    "id": "flauta",
+    "source": "flauta",
+    "name": "Flauta Traversa",
+    "bundleId": "cl.flauta.app",
+    "version": "1.0",
+    "build": 1,
+    "background": "#F6F2E8",
+    "theme": "#0F4C5C",
+    "tagline": "Método interactivo para aprender flauta traversa: teoría, digitación, afinador, metrónomo, rutinas y canciones.",
+    "include": [
+      "index.html",
+      "styles.css",
+      "data.js",
+      "js",
+      "icon.svg",
+      "icons",
+      "manifest.webmanifest",
+      "sw.js"
+    ]
+  }
+]

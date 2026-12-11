@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Poemario">
+  <rect width="512" height="512" rx="112" fill="#6b2737"/>
+  <circle cx="256" cy="256" r="188" fill="none" stroke="#f3e6d0" stroke-width="4" opacity=".28"/>
+  <g fill="#f6efdf">
+    <path d="M116 150c46-22 88-16 132 12v212c-44-28-86-34-132-12z"/>
+    <path d="M396 150c-46-22-88-16-132 12v212c44-28 86-34 132-12z" opacity=".82"/>
+  </g>
+  <path d="M256 166v210" fill="none" stroke="#c9a15e" stroke-width="7" stroke-linecap="round"/>
+  <g fill="none" stroke="#6b2737" stroke-width="7" stroke-linecap="round" opacity=".8">
+    <path d="M150 210c28-9 54-7 76 6"/>
+    <path d="M150 252c28-9 54-7 76 6"/>
+    <path d="M150 294c28-9 54-7 76 6"/>
+    <path d="M150 336c22-7 42-6 60 3"/>
+  </g>
+  <g fill="none" stroke="#c9a15e" stroke-width="6" stroke-linecap="round" opacity=".9">
+    <path d="M298 252c20-8 38-8 56-1"/>
+    <path d="M298 292c20-8 38-8 56-1"/>
+    <path d="M298 332c20-8 38-8 56-1"/>
+  </g>
+  <path d="M344 112c-18 12-27 29-26 50 18-4 33-13 44-28" fill="none" stroke="#c9a15e" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+</svg>

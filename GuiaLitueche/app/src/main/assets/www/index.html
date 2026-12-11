@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1F3B2A">
+<meta name="color-scheme" content="light">
+<title>Árboles de Litueche</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main id="view" class="view" aria-live="polite"></main>
+
+<nav id="tabs" class="tabs" aria-label="Navegación principal">
+  <a class="tab" href="#/especies" data-tab="especies">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c0-6 3-9 8-10-1 6-3.5 9-8 10Z"/><path d="M12 21C12 14 9 10.5 4 9.5c1 6 3.5 9.5 8 11.5Z"/><path d="M12 21V11"/></svg>
+    <span>Especies</span>
+  </a>
+  <a class="tab" href="#/ambientes" data-tab="ambientes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18"/><path d="M4.5 19 9 9l3 5 2.5-3.5L20 19"/><circle cx="17" cy="6.5" r="2.2"/></svg>
+    <span>Ambientes</span>
+  </a>
+  <a class="tab" href="#/fuentes" data-tab="fuentes">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M8 7h7M8 10.5h5"/></svg>
+    <span>Fuentes</span>
+  </a>
+  <a class="tab" href="#/guia" data-tab="guia">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></svg>
+    <span>Guía</span>
+  </a>
+</nav>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-scrim" data-action="close-modal"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" data-action="close-modal" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="modal-qr"><img id="modal-img" alt="Código QR de la fuente"></div>
+    <p class="modal-kicker">Foto en la web</p>
+    <h3 id="modal-title">—</h3>
+    <p class="modal-sub">Apunta la cámara de otro teléfono al código para abrir la imagen original en la web.</p>
+    <a class="btn" id="modal-link" href="#" rel="noopener" data-action="close-modal">Abrir enlace</a>
+  </div>
+</div>
+
+<noscript><p style="padding:24px">Esta guía necesita JavaScript activado.</p></noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
