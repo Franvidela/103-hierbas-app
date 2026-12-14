@@ -32,6 +32,8 @@ repositorio independiente:
   independiente, publicado en <https://franvidela.github.io/poemario/>.
 - **`Franvidela/carta-astral`** — Carta Astral. Código en `carta-astral/` aquí,
   repo independiente, publicado en <https://franvidela.github.io/carta-astral/>.
+- **`Franvidela/flauta-traversa`** — Flauta Traversa. Código en `flauta/` aquí,
+  repo independiente, publicado en <https://franvidela.github.io/flauta-traversa/>.
 
 ## Cómo usarla
 
