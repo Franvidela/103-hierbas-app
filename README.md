@@ -15,9 +15,11 @@ compilar como IPA (ver más abajo).
 Este repo es el **hub** con las 11 apps. Algunas también existen como
 repositorio independiente:
 
-- **`Franvidela/senario`** — SeñaRio (LSCh), único repo aparte hasta ahora.
-  El código sigue en `lsch/` aquí y el repo independiente es el mismo proyecto,
-  publicado en <https://franvidela.github.io/senario/>.
+- **`Franvidela/senario`** — SeñaRio (LSCh). Código en `lsch/` aquí, repo
+  independiente, publicado en <https://franvidela.github.io/senario/>.
+- **`Franvidela/primeras-manos`** — Primeras Manos (ASL). Código en
+  `primeras-manos/` aquí, repo independiente, publicado en
+  <https://franvidela.github.io/primeras-manos/>.
 
 ## Cómo usarla
 
