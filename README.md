@@ -10,6 +10,15 @@ que funciona con solo abrir `index.html`, y también está empaquetada como
 **app nativa para Android** y se puede instalar en **iPhone/iPad** como PWA o
 compilar como IPA (ver más abajo).
 
+## Repos
+
+Este repo es el **hub** con las 11 apps. Algunas también existen como
+repositorio independiente:
+
+- **`Franvidela/senario`** — SeñaRio (LSCh), único repo aparte hasta ahora.
+  El código sigue en `lsch/` aquí y el repo independiente es el mismo proyecto,
+  publicado en <https://franvidela.github.io/senario/>.
+
 ## Cómo usarla
 
 1. Abre `index.html` con doble clic (o arrástralo a tu navegador).
