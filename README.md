@@ -28,6 +28,8 @@ repositorio independiente:
   repo independiente, publicado en <https://franvidela.github.io/guitarra/>.
 - **`Franvidela/origami`** — Origami paso a paso. Código en `origami/` aquí,
   repo independiente, publicado en <https://franvidela.github.io/origami/>.
+- **`Franvidela/poemario`** — Poemario. Código en `poemas/` aquí, repo
+  independiente, publicado en <https://franvidela.github.io/poemario/>.
 
 ## Cómo usarla
 
