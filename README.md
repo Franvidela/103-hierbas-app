@@ -22,6 +22,8 @@ repositorio independiente:
   <https://franvidela.github.io/primeras-manos/>.
 - **`Franvidela/morse`** — Morse paso a paso. Código en `morse/` aquí, repo
   independiente, publicado en <https://franvidela.github.io/morse/>.
+- **`Franvidela/piano`** — Piano paso a paso. Código en `piano/` aquí, repo
+  independiente, publicado en <https://franvidela.github.io/piano/>.
 
 ## Cómo usarla
 
