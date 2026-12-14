@@ -30,6 +30,8 @@ repositorio independiente:
   repo independiente, publicado en <https://franvidela.github.io/origami/>.
 - **`Franvidela/poemario`** — Poemario. Código en `poemas/` aquí, repo
   independiente, publicado en <https://franvidela.github.io/poemario/>.
+- **`Franvidela/carta-astral`** — Carta Astral. Código en `carta-astral/` aquí,
+  repo independiente, publicado en <https://franvidela.github.io/carta-astral/>.
 
 ## Cómo usarla
 
