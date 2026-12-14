@@ -24,6 +24,8 @@ repositorio independiente:
   independiente, publicado en <https://franvidela.github.io/morse/>.
 - **`Franvidela/piano`** — Piano paso a paso. Código en `piano/` aquí, repo
   independiente, publicado en <https://franvidela.github.io/piano/>.
+- **`Franvidela/guitarra`** — Guitarra paso a paso. Código en `guitarra/` aquí,
+  repo independiente, publicado en <https://franvidela.github.io/guitarra/>.
 
 ## Cómo usarla
 
