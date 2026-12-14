@@ -34,6 +34,8 @@ repositorio independiente:
   repo independiente, publicado en <https://franvidela.github.io/carta-astral/>.
 - **`Franvidela/flauta-traversa`** — Flauta Traversa. Código en `flauta/` aquí,
   repo independiente, publicado en <https://franvidela.github.io/flauta-traversa/>.
+- **`Franvidela/braille`** — Braille paso a paso. Código en `braille/` aquí,
+  repo independiente, publicado en <https://franvidela.github.io/braille/>.
 
 ## Cómo usarla
 
