@@ -20,6 +20,8 @@ repositorio independiente:
 - **`Franvidela/primeras-manos`** — Primeras Manos (ASL). Código en
   `primeras-manos/` aquí, repo independiente, publicado en
   <https://franvidela.github.io/primeras-manos/>.
+- **`Franvidela/morse`** — Morse paso a paso. Código en `morse/` aquí, repo
+  independiente, publicado en <https://franvidela.github.io/morse/>.
 
 ## Cómo usarla
 
